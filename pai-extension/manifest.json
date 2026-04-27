@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Privacy Sandbox Monitor",
+  "version": "1.0",
+  "description": "Monitor calls to Privacy Sandbox APIs",
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "webNavigation",
+    "storage",
+    "notifications",
+    "tabs",
+    "cookies",
+    "webRequest"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Privacy Sandbox Monitor"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon481.png",
+    "128": "icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["availabilityCheck.js", "injector.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js", "banner.js", "callBanner.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' http://localhost:3000"
+  }
+}

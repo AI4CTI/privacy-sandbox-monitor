@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  backend:
+    build: .
+    container_name: pai-backend
+    ports:
+      - "3000:3000"
+    restart: always
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./data:/usr/src/app/data
+    # In teoria a noi servirebbe solo reservation però se vogliamo avere controllo sulle risorse usiamo anche i limits
+    #deploy:
+      #resources:
+       # limits:
+          #cpus: '2.0' # Martino dice che servono 16 core
+          #memory: 1024M # Limita il servizio a un massimo di 1 GB di RAM
+        #reservations:
+          #cpus: '1.0' # Prenota 1 core per garantire le performance
+          #memory: 512M # Prenota 512 MB di RAM

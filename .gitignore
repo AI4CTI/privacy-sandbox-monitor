@@ -1,0 +1,5 @@
+pai-backend/node_modules
+pai-backend/logs.db
+pai-backend/data
+*.py
+exported_data

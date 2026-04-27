@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Sandbox Monitor Extension Explanation</title>
+  <style>
+    /* Reset base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #f3f7ff, #e8f0ff);
+      color: #1a1a1a;
+      line-height: 1.7;
+    }
+
+    /* HEADER */
+    header {
+      width: 100%;
+      background: #ffffff;
+      padding: 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo img {
+      height: 90px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo h1 {
+      font-size: 2.2rem;
+      color: #1976d2;
+      font-weight: 700;
+    }
+
+    /* CONTAINER */
+    .container {
+      width: 95%;
+      max-width: 1600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 60px 70px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    h2, h3 {
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #4CAF50;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      font-size: 1.5rem;
+      color: #444;
+      background: #f9fff9;
+      padding: 25px;
+      border-left: 6px solid #4CAF50;
+      border-radius: 12px;
+      margin-bottom: 50px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      color: #1a1a1a;
+    }
+
+    /* API GRID */
+    .api-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 30px;
+    }
+
+    .api {
+      background: #f9fbff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .api:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .api-title {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #1976d2;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.3s ease;
+    }
+
+    .api-title::after {
+      content: "↗";
+      font-size: 1.2rem;
+      color: #64b5f6;
+      transition: transform 0.3s ease;
+    }
+
+    .api:hover .api-title::after {
+      transform: translateX(5px);
+    }
+
+    .api-title:hover {
+      color: #1565c0;
+    }
+
+    .api-desc {
+      font-size: 1.2rem;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 80px;
+      padding: 25px 0;
+      text-align: center;
+      font-size: 1rem;
+      color: #555;
+      background: #ffffff;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .container {
+        padding: 40px 40px;
+      }
+
+      .logo img {
+        height: 75px;
+      }
+
+      .logo h1 {
+        font-size: 1.9rem;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .intro {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 25px;
+      }
+
+      .container {
+        padding: 30px 20px;
+      }
+
+      .logo img {
+        height: 65px;
+      }
+
+      .logo h1 {
+        font-size: 1.7rem;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .intro {
+        font-size: 1.2rem;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <img src="logo_Smart_Data.png" alt="Company Logo" />
+      <h1>Smart Data Polito</h1>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <h1>Privacy Sandbox Monitor</h1>
+    <div class="intro">
+      This extension lets you monitor in real time the usage of Google's Privacy Sandbox APIs on the site you are visiting. You can see which technologies are used, who is calling them, and pause data collection for more control and transparency.
+    </div>
+
+    <h2>Privacy Sandbox: API Explanations</h2>
+
+    <div class="api-grid">
+      <div class="api">
+        <a class="api-title" href="https://developer.chrome.com/docs/privacy-sandbox/protected-audience/" target="_blank">Protected Audience API</a>
+        <div class="api-desc">Shows ads based on your interests without tracking you across different sites. Interest groups are managed locally and not shared with third parties.</div>
+      </div>
+
+      <div class="api">
+        <a class="api-title" href="https://developer.chrome.com/docs/privacy-sandbox/attribution-reporting/" target="_blank">Attribution Reporting API</a>
+        <div class="api-desc">Allows advertisers to know if an ad was successful, without directly identifying the user. Data is aggregated and private.</div>
+      </div>
+
+      <div class="api">
+        <a class="api-title" href="https://developer.chrome.com/docs/privacy-sandbox/topics/" target="_blank">Topics API</a>
+        <div class="api-desc">Shares only general topics of interest with sites, not personal information. Topics are chosen by the browser based on your browsing.</div>
+      </div>
+
+      <div class="api">
+        <a class="api-title" href="https://developer.chrome.com/docs/privacy-sandbox/shared-storage/" target="_blank">Shared Storage API</a>
+        <div class="api-desc">Allows sites to store shared data privately and securely, without direct access by third parties.</div>
+      </div>
+
+      <div class="api">
+        <a class="api-title" href="https://developer.chrome.com/docs/privacy-sandbox/private-aggregation/" target="_blank">Private Aggregation API</a>
+        <div class="api-desc">Allows only aggregated and anonymous data to be sent, never personal details, for statistics and reports.</div>
+      </div>
+
+      <div class="api">
+        <a class="api-title" href="https://developer.chrome.com/docs/privacy-sandbox/state-tokens/" target="_blank">Private State Tokens API</a>
+        <div class="api-desc">Helps sites verify that you are a real person (not a bot) without tracking you across different sites.</div>
+      </div>
+
+      <div class="api">
+        <a class="api-title" href="https://developer.chrome.com/docs/privacy-sandbox/chips/" target="_blank">CHIPS API</a>
+        <div class="api-desc">Manages cookies so that they are separated for each site, increasing privacy and security.</div>
+      </div>
+
+      <div class="api">
+        <a class="api-title" href="https://developer.chrome.com/docs/privacy-sandbox/fenced-frame/" target="_blank">Fenced Frames API</a>
+        <div class="api-desc">Allows ads to be shown in isolated and secure areas of the page, without access to your personal data.</div>
+      </div>
+
+      <div class="api">
+        <a class="api-title" href="https://developer.chrome.com/docs/privacy-sandbox/fedcm/" target="_blank">Federated Credential Management API</a>
+        <div class="api-desc">Allows you to access sites using trusted identity providers, without sharing sensitive data with the site.</div>
+      </div>
+
+      <div class="api">
+        <a class="api-title" href="https://developer.chrome.com/docs/privacy-sandbox/related-website-sets/" target="_blank">Related Website Sets API</a>
+        <div class="api-desc">Allows related and trusted sites to share limited data in a safe and controlled way.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 Smart Data Polito — All rights reserved.
+  </footer>
+</body>
+</html>
